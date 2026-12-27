@@ -4,10 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- Links on this page start from the website's main folder -->
+  <!-- Links on this page start from the main folder of the domain -->
+  <base href="/">
   <script>
-    const folder = location.pathname.startsWith('/shaded-bsa-website/') ? '/shaded-bsa-website/' : '/';
-    document.write('<base href="' + folder + '">');
+    // The copy on GitHub Pages lives in a folder
+    if (location.pathname.startsWith('/shaded-bsa-website/')) {
+      document.querySelector('base').href = '/shaded-bsa-website/';
+    }
   </script>
 
   <!-- SEO -->
