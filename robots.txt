@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://www.shadedbsa.com.au/sitemap_index.xml
