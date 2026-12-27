@@ -4,6 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <!-- Visits on test copies are not counted -->
+  <script>window['ga-disable-G-23FHGY6JV6'] = !location.hostname.endsWith('shadedbsa.com.au');</script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-23FHGY6JV6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-23FHGY6JV6');
+  </script>
+
   <!-- SEO -->
   <title>Awnings Melbourne - Made to Measure | Shaded BSA</title>
   <meta name="description" content="Australian made outdoor awnings, made to measure for your home. Free measure and quote and professional installation across Melbourne.">
@@ -41,7 +54,6 @@
   <link rel="stylesheet" href="../assets/css/layout.css">
   <link rel="stylesheet" href="../assets/css/blocks.css">
   <script src="../assets/js/main.js" defer></script>
-  <script src="../assets/js/analytics.js" async></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -227,25 +239,25 @@
           </section>
         </div>
 
-        <!-- Contact form -->
+        <!-- Contact form: nothing is sent yet, see the note in contact/index.html -->
         <aside class="side-card">
           <h2>Get in Touch</h2>
-          <form class="contact-form" action="mailto:sales@shadedbsa.com.au" method="post">
+          <form class="contact-form" method="dialog">
             <div>
               <label class="visually-hidden" for="first-name">First Name</label>
-              <input id="first-name" name="first_name" type="text" placeholder="First Name *" autocomplete="given-name" required>
+              <input id="first-name" name="first-name" type="text" placeholder="First Name *" autocomplete="given-name" required>
             </div>
             <div>
               <label class="visually-hidden" for="last-name">Family Name</label>
-              <input id="last-name" name="last_name" type="text" placeholder="Family Name *" autocomplete="family-name" required>
+              <input id="last-name" name="last-name" type="text" placeholder="Family Name *" autocomplete="family-name" required>
             </div>
             <div>
               <label class="visually-hidden" for="address-1">Address 1</label>
-              <input id="address-1" name="address_1" type="text" placeholder="Address 1 *" autocomplete="address-line1" required>
+              <input id="address-1" name="address-1" type="text" placeholder="Address 1 *" autocomplete="address-line1" required>
             </div>
             <div>
               <label class="visually-hidden" for="address-2">Address 2</label>
-              <input id="address-2" name="address_2" type="text" placeholder="Address 2" autocomplete="address-line2">
+              <input id="address-2" name="address-2" type="text" placeholder="Address 2" autocomplete="address-line2">
             </div>
             <div>
               <label class="visually-hidden" for="suburb">Suburb</label>
@@ -253,7 +265,7 @@
             </div>
             <div>
               <label class="visually-hidden" for="post-code">Post Code</label>
-              <input id="post-code" name="post_code" type="text" placeholder="Post Code *" autocomplete="postal-code" required>
+              <input id="post-code" name="post-code" type="text" placeholder="Post Code *" autocomplete="postal-code" required>
             </div>
             <div>
               <label class="visually-hidden" for="email">Email</label>
@@ -264,7 +276,6 @@
               <input id="phone" name="phone" type="tel" placeholder="Telephone" autocomplete="tel">
             </div>
             <button class="button" type="submit">Submit</button>
-            <p class="form-message" role="status"></p>
           </form>
         </aside>
       </div>

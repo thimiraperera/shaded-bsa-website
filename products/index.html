@@ -4,6 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <!-- Visits on test copies are not counted -->
+  <script>window['ga-disable-G-23FHGY6JV6'] = !location.hostname.endsWith('shadedbsa.com.au');</script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-23FHGY6JV6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-23FHGY6JV6');
+  </script>
+
   <!-- SEO -->
   <title>DIY Blinds Online - Made to Measure | Shaded BSA</title>
   <meta name="description" content="Order Australian made DIY roller blinds, S-fold curtains and PVC shutters online, made to your measurements. Free samples and easy measure and install guides.">
@@ -41,7 +54,6 @@
   <link rel="stylesheet" href="../assets/css/layout.css">
   <link rel="stylesheet" href="../assets/css/blocks.css">
   <script src="../assets/js/main.js" defer></script>
-  <script src="../assets/js/analytics.js" async></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -160,7 +172,10 @@
       </div>
     </section>
 
-    <!-- BlinQ iWidget -->
+    <!--
+      BlinQ iWidget: its code goes inside the iwidget-box.
+      For now checkout/ and all addresses under products/ open this page.
+    -->
     <section class="section">
       <div class="container">
         <div class="iwidget-box">

@@ -722,23 +722,12 @@
   box-shadow: 0 0 0 3px var(--gold);
 }
 
-.form-message {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 400;
-}
-
-.form-message:empty {
-  display: none;
-}
-
 .form-two-columns {
   grid-template-columns: 1fr 1fr;
   gap: 18px;
 }
 
-.form-two-columns .button,
-.form-two-columns .form-message {
+.form-two-columns .button {
   grid-column: 1 / -1;
   justify-self: center;
 }
@@ -1248,8 +1237,7 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .side-card .button,
-  .side-card .form-message {
+  .side-card .button {
     grid-column: 1 / -1;
   }
 

@@ -4,6 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <!--
+    BlinQ iWidget page: opens the products page until the iWidget is connected.
+    Keep the 1 second: for Google it means temporary, so this address stays in the search results.
+    0 seconds means permanent, and Google would drop this address.
+  -->
+  <meta http-equiv="refresh" content="1; url=../../../products/">
+
+  <!-- Visits on test copies are not counted -->
+  <script>window['ga-disable-G-23FHGY6JV6'] = !location.hostname.endsWith('shadedbsa.com.au');</script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-23FHGY6JV6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-23FHGY6JV6');
+  </script>
+
   <!-- SEO -->
   <title>Free PVC Plantation Shutter Samples | Shaded BSA</title>
   <meta name="description" content="Order free PVC plantation shutter samples online. Check colours and finishes at home before you buy. Delivered across Victoria.">
@@ -28,209 +48,14 @@
   <meta name="twitter:description" content="Order free PVC plantation shutter samples online. Check colours and finishes at home before you buy. Delivered across Victoria.">
   <meta name="twitter:image" content="https://www.shadedbsa.com.au/assets/images/shaded-share-image.webp">
 
-  <!-- Site icons -->
   <link rel="icon" href="../../../assets/icons/favicon.png" sizes="48x48">
-  <link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png">
-  <link rel="manifest" href="../../../site.webmanifest">
-  <meta name="theme-color" content="#434142">
-
-  <!-- Styles and scripts -->
-  <link rel="preload" href="../../../assets/fonts/poppins-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../../assets/css/global.css">
-  <link rel="stylesheet" href="../../../assets/css/layout.css">
-  <link rel="stylesheet" href="../../../assets/css/blocks.css">
-  <script src="../../../assets/js/main.js" defer></script>
-  <script src="../../../assets/js/analytics.js" async></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <!-- Top bar -->
-  <div class="top-bar">
-    <div class="container">
-      <a href="tel:+61429595778">
-        <svg class="icon" aria-hidden="true"><use href="../../../assets/icons/icons.svg#phone"></use></svg>
-        0429 595 778
-      </a>
-      <a href="mailto:sales@shadedbsa.com.au">
-        <svg class="icon" aria-hidden="true"><use href="../../../assets/icons/icons.svg#envelope-line"></use></svg>
-        sales@shadedbsa.com.au
-      </a>
-    </div>
-  </div>
-
-  <!-- Header -->
-  <header class="site-header">
-    <div class="container">
-      <a class="site-logo" href="../../../">
-        <img src="../../../assets/images/shaded-logo.webp" width="600" height="203" alt="Shaded BSA home">
-      </a>
-
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Menu">
-        <svg class="icon icon-open" aria-hidden="true"><use href="../../../assets/icons/icons.svg#menu"></use></svg>
-        <svg class="icon icon-close" aria-hidden="true"><use href="../../../assets/icons/icons.svg#close"></use></svg>
-      </button>
-
-      <nav class="main-menu" id="main-menu" aria-label="Main menu">
-        <ul class="menu-list">
-          <li class="menu-item"><a class="menu-link" href="../../../">Home</a></li>
-          <li class="menu-item">
-            <a class="menu-link" href="../../../products/">Products</a>
-            <button class="menu-arrow" type="button" aria-expanded="false" aria-label="Products submenu">
-              <svg class="icon" aria-hidden="true"><use href="../../../assets/icons/icons.svg#chevron-down"></use></svg>
-            </button>
-            <ul class="submenu">
-              <li class="menu-item"><a class="menu-link" href="../../../roller-blinds/">Roller Blinds</a></li>
-              <li class="menu-item"><a class="menu-link" href="../../../curtain-sheer-blockout/">Curtains – Sheer &amp; Blockout</a></li>
-              <li class="menu-item"><a class="menu-link" href="../../../plantation-shutters/">Plantation Shutters</a></li>
-              <li class="menu-item"><a class="menu-link" href="../../../awnings/">Awnings</a></li>
-              <li class="menu-item"><a class="menu-link" href="../../../cafe-blinds/">Café blinds</a></li>
-              <li class="menu-item"><a class="menu-link" href="../../../ziptrak-outdoor-blinds/">Ziptrak® Outdoor Blinds</a></li>
-              <li class="menu-item"><a class="menu-link" href="../../../roman-blinds/">Roman Blinds</a></li>
-              <li class="menu-item"><a class="menu-link" href="../../../honeycomb-blinds/">Honeycomb Blinds</a></li>
-              <li class="menu-item"><a class="menu-link" href="../../../retractable-roof-systems/">Retractable Roof Systems</a></li>
-              <li class="menu-item"><a class="menu-link" href="../../../venetian-blinds/">Venetian Blinds</a></li>
-              <li class="menu-item"><a class="menu-link" href="../../../motorization/">Motorisation</a></li>
-              <li class="menu-item"><a class="menu-link" href="../../../accessories/">Accessories</a></li>
-              <li class="menu-item">
-                <a class="menu-link" href="../../../products/fabric-sample-48/">Fabric Sample</a>
-                <button class="menu-arrow" type="button" aria-expanded="false" aria-label="Fabric Sample submenu">
-                  <svg class="icon" aria-hidden="true"><use href="../../../assets/icons/icons.svg#chevron-down"></use></svg>
-                </button>
-                <ul class="submenu">
-                  <li class="menu-item"><a class="menu-link" href="../../../products/fabric-sample-48/roller-154/">Roller</a></li>
-                  <li class="menu-item"><a class="menu-link" href="../../../products/fabric-sample-48/curtain-156/">Curtain</a></li>
-                  <li class="menu-item"><a class="menu-link" href="../../../products/fabric-sample-48/shutter-155/" aria-current="page">Shutter</a></li>
-                </ul>
-              </li>
-            </ul>
-          </li>
-          <li class="menu-item">
-            <button class="menu-link" type="button" aria-expanded="false">
-              DIY Range
-              <svg class="icon" aria-hidden="true"><use href="../../../assets/icons/icons.svg#chevron-down"></use></svg>
-            </button>
-            <ul class="submenu">
-              <li class="menu-item"><a class="menu-link" href="../../../products/diy-rollers-15/blockout-blinds-12/">Roller Blinds</a></li>
-              <li class="menu-item"><a class="menu-link" href="../../../products/diy-sfolds-37/sheer-137/">S-Fold</a></li>
-              <li class="menu-item"><a class="menu-link" href="../../../products/diy-pvc-shutters-21/pvc-2/">Plantation Shutters</a></li>
-              <li class="menu-item"><a class="menu-link" href="../../../products/diy-accessories-38/accessories-154/">Accessories</a></li>
-            </ul>
-          </li>
-          <li class="menu-item">
-            <button class="menu-link" type="button" aria-expanded="false">
-              DIY Guides
-              <svg class="icon" aria-hidden="true"><use href="../../../assets/icons/icons.svg#chevron-down"></use></svg>
-            </button>
-            <ul class="submenu">
-              <li class="menu-item"><a class="menu-link" href="../../../how-to-measure/">How to Measure</a></li>
-              <li class="menu-item"><a class="menu-link" href="../../../how-to-install/">How to Install</a></li>
-              <li class="menu-item"><a class="menu-link" href="../../../faqs/">FAQs</a></li>
-            </ul>
-          </li>
-          <li class="menu-item"><a class="menu-link" href="../../../about/">About Us</a></li>
-          <li class="menu-item"><a class="menu-link" href="../../../contact/">Contact</a></li>
-          <li class="menu-order"><a class="button" href="../../../products/diy-rollers-15/blockout-blinds-12/">Design &amp; Order</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-actions">
-        <a class="cart-link" href="../../../checkout/" aria-label="Cart">
-          <svg class="icon" aria-hidden="true"><use href="../../../assets/icons/icons.svg#cart"></use></svg>
-        </a>
-        <a class="button" href="../../../products/diy-rollers-15/blockout-blinds-12/">Design &amp; Order</a>
-      </div>
-    </div>
-  </header>
-
-  <main id="main">
-
-    <!-- Page banner -->
-    <section class="page-banner">
-      <div class="banner-text">
-        <h1>Plantation shutter samples</h1>
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="../../../">Home</a>
-          &gt; <a href="../../../products/">Products</a>
-          &gt; <span aria-current="page">Plantation shutter samples</span>
-        </nav>
-      </div>
-      <div class="banner-photo">
-        <img src="../../../assets/images/ocean-view-blinds.webp" width="960" height="398" alt="White blinds on wide living room windows looking out to the ocean" fetchpriority="high">
-      </div>
-    </section>
-
-    <!-- BlinQ iWidget -->
-    <section class="section">
-      <div class="container">
-        <div class="iwidget-box">
-          <p>This section comes from the BlinQ&nbsp;iWidget.</p>
-        </div>
-      </div>
-    </section>
-
+  <main class="container section">
+    <h1>Plantation shutter samples</h1>
+    <p>Opening the products page. <a href="../../../products/">Open it now</a></p>
   </main>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-columns">
-        <div>
-          <a class="footer-logo" href="../../../">
-            <img src="../../../assets/images/shaded-logo.webp" width="600" height="203" alt="Shaded BSA home" loading="lazy">
-          </a>
-          <div class="social-links">
-            <a href="https://www.facebook.com/shadedblinds" target="_blank" rel="noopener" aria-label="Shaded BSA on Facebook">
-              <svg class="icon" aria-hidden="true"><use href="../../../assets/icons/icons.svg#facebook"></use></svg>
-            </a>
-            <a href="https://www.instagram.com/shadedblinds/" target="_blank" rel="noopener" aria-label="Shaded BSA on Instagram">
-              <svg class="icon" aria-hidden="true"><use href="../../../assets/icons/icons.svg#instagram"></use></svg>
-            </a>
-          </div>
-        </div>
-
-        <nav aria-label="Quick links">
-          <h2>Quick Links</h2>
-          <ul>
-            <li><a href="../../../">Home</a></li>
-            <li><a href="../../../how-to-measure/">How to Measure</a></li>
-            <li><a href="../../../how-to-install/">How to Install</a></li>
-            <li><a href="../../../about/">About Us</a></li>
-            <li><a href="../../../terms-and-conditions/">Terms &amp; Conditions</a></li>
-          </ul>
-        </nav>
-
-        <div>
-          <h2>We Accept</h2>
-          <div class="payment-icons" role="img" aria-label="Visa, Mastercard and Stripe">
-            <svg class="icon" aria-hidden="true"><use href="../../../assets/icons/icons.svg#visa"></use></svg>
-            <svg class="icon" aria-hidden="true"><use href="../../../assets/icons/icons.svg#mastercard"></use></svg>
-            <svg class="icon" aria-hidden="true"><use href="../../../assets/icons/icons.svg#stripe"></use></svg>
-          </div>
-        </div>
-
-        <div>
-          <h2>Contact Us</h2>
-          <ul class="contact-list">
-            <li><svg class="icon" aria-hidden="true"><use href="../../../assets/icons/icons.svg#phone"></use></svg> <a href="tel:+61429595778">0429 595 778</a></li>
-            <li><svg class="icon" aria-hidden="true"><use href="../../../assets/icons/icons.svg#envelope"></use></svg> <a href="mailto:sales@shadedbsa.com.au">sales@shadedbsa.com.au</a></li>
-            <li><svg class="icon" aria-hidden="true"><use href="../../../assets/icons/icons.svg#map-marker"></use></svg> Servicing Melbourne &amp; the Mornington Peninsula</li>
-          </ul>
-          <a class="button" href="../../../contact/">Contact Us</a>
-        </div>
-      </div>
-
-      <p class="footer-note">
-        <a href="https://www.blinq.com.au" target="_blank" rel="noopener">BlinQ®</a> Software is a registered trademark.
-        ©&nbsp;2026 New Multimedia Pvt Ltd. All rights reserved.
-      </p>
-    </div>
-  </footer>
-
-  <button class="back-to-top" type="button" aria-label="Back to top">
-    <svg class="icon" aria-hidden="true"><use href="../../../assets/icons/icons.svg#chevron-up"></use></svg>
-  </button>
 
   <!-- Business details for search engines -->
   <script type="application/ld+json">

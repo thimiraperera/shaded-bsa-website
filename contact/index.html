@@ -4,6 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <!-- Visits on test copies are not counted -->
+  <script>window['ga-disable-G-23FHGY6JV6'] = !location.hostname.endsWith('shadedbsa.com.au');</script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-23FHGY6JV6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-23FHGY6JV6');
+  </script>
+
   <!-- SEO -->
   <title>Contact Us - Free Measure &amp; Quote | Shaded BSA</title>
   <meta name="description" content="Book a free measure and quote. Call 0429 595 778 or email sales@shadedbsa.com.au. Shaded BSA, Carnegie VIC, servicing Melbourne.">
@@ -41,7 +54,6 @@
   <link rel="stylesheet" href="../assets/css/layout.css">
   <link rel="stylesheet" href="../assets/css/blocks.css">
   <script src="../assets/js/main.js" defer></script>
-  <script src="../assets/js/analytics.js" async></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -185,7 +197,16 @@
       </div>
     </section>
 
-    <!-- Contact form -->
+    <!--
+      Contact form: HTML and CSS only, nothing is sent yet.
+      Ask the owner before building the backend:
+      1. Which email address gets the enquiries?
+      2. Where does the backend run: on the web server or at a form service?
+      3. Which spam protection? The old website used Google reCAPTCHA v3.
+      4. Open thank-you/ after sending, as on the old website?
+      Then set the form's action and change the method to "post".
+      The same form is on the 12 product pages.
+    -->
     <section class="section section-grey">
       <div class="container contact-split">
         <div class="reveal">
@@ -193,22 +214,22 @@
           <p>Questions or inquiries? We’re here to help. Contact Shaded BSA for all your shading solution needs. Your perfect space is just a message away.</p>
           <svg class="icon big-icon" aria-hidden="true"><use href="../assets/icons/icons.svg#smile-face"></use></svg>
         </div>
-        <form class="contact-form form-two-columns" action="mailto:sales@shadedbsa.com.au" method="post">
+        <form class="contact-form form-two-columns" method="dialog">
           <div>
             <label class="visually-hidden" for="first-name">First Name</label>
-            <input id="first-name" name="first_name" type="text" placeholder="First Name *" autocomplete="given-name" required>
+            <input id="first-name" name="first-name" type="text" placeholder="First Name *" autocomplete="given-name" required>
           </div>
           <div>
             <label class="visually-hidden" for="last-name">Family Name</label>
-            <input id="last-name" name="last_name" type="text" placeholder="Family Name *" autocomplete="family-name" required>
+            <input id="last-name" name="last-name" type="text" placeholder="Family Name *" autocomplete="family-name" required>
           </div>
           <div>
             <label class="visually-hidden" for="address-1">Address 1</label>
-            <input id="address-1" name="address_1" type="text" placeholder="Address 1 *" autocomplete="address-line1" required>
+            <input id="address-1" name="address-1" type="text" placeholder="Address 1 *" autocomplete="address-line1" required>
           </div>
           <div>
             <label class="visually-hidden" for="address-2">Address 2</label>
-            <input id="address-2" name="address_2" type="text" placeholder="Address 2" autocomplete="address-line2">
+            <input id="address-2" name="address-2" type="text" placeholder="Address 2" autocomplete="address-line2">
           </div>
           <div>
             <label class="visually-hidden" for="suburb">Suburb</label>
@@ -216,7 +237,7 @@
           </div>
           <div>
             <label class="visually-hidden" for="post-code">Post Code</label>
-            <input id="post-code" name="post_code" type="text" placeholder="Post Code *" autocomplete="postal-code" required>
+            <input id="post-code" name="post-code" type="text" placeholder="Post Code *" autocomplete="postal-code" required>
           </div>
           <div>
             <label class="visually-hidden" for="email">Email</label>
@@ -227,7 +248,6 @@
             <input id="phone" name="phone" type="tel" placeholder="Telephone" autocomplete="tel">
           </div>
           <button class="button" type="submit">Submit</button>
-          <p class="form-message" role="status"></p>
         </form>
       </div>
     </section>

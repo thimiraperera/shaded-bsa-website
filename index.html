@@ -4,6 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <!-- Visits on test copies are not counted -->
+  <script>window['ga-disable-G-23FHGY6JV6'] = !location.hostname.endsWith('shadedbsa.com.au');</script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-23FHGY6JV6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-23FHGY6JV6');
+  </script>
+
   <!-- SEO -->
   <title>Blinds, Shutters &amp; Curtains Melbourne | Shaded BSA</title>
   <meta name="description" content="Australian made, made-to-measure blinds, shutters and curtains for Melbourne homes. Free measure and quote, professional installation, or DIY online.">
@@ -41,7 +54,6 @@
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/blocks.css">
   <script src="assets/js/main.js" defer></script>
-  <script src="assets/js/analytics.js" async></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -210,7 +222,7 @@
       </ol>
     </section>
 
-    <!-- Instagram photos -->
+    <!-- Instagram photos: fixed copies. The old website loaded the newest posts automatically -->
     <section class="section section-grey instagram">
       <div class="container reveal">
         <h2>@shadedblinds</h2>
@@ -374,6 +386,17 @@
     <section class="section">
       <div class="container reviews">
         <h2>What our customers say</h2>
+        <!--
+          Google reviews: this is a fixed copy. The old website loaded the reviews from Google automatically.
+          Ask the owner before building the backend:
+          1. Is this the right Google Business Profile? Place ID: ChIJrd6WzBSIKCMR1vEm3X2-eV0
+          2. How to load the reviews? Google Places API (needs a key, gives 5 reviews at most)
+             or a service such as Trustindex (used on the old website)?
+          3. Which reviews to show: how many, from how many stars, also reviews without text?
+          4. How often to update the reviews, the score and the number of reviews?
+          5. Where does the backend run? Keep the key there, never in this page.
+          Then make one review-card for each review. The design stays the same.
+        -->
         <div class="reviews-box reveal">
           <div class="carousel" role="group" aria-label="Customer reviews">
             <ul class="carousel-track" tabindex="0">

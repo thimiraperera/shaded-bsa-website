@@ -1,4 +1,4 @@
-// Website behaviour: menu, carousels, tabs, contact form, scroll effects
+// Website behaviour: menu, carousels, tabs, scroll effects
 
 const lessMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -126,29 +126,6 @@ document.querySelectorAll('.tabs').forEach((tabs) => {
   });
 
   showTab(buttons[0]);
-});
-
-
-// Contact form: opens the visitor's email app with the details filled in.
-// To use a form service later, change the form's action in the HTML
-// and the browser will send the form there instead.
-document.querySelectorAll('.contact-form').forEach((form) => {
-  form.addEventListener('submit', (event) => {
-    if (!form.action.startsWith('mailto:')) return;
-    event.preventDefault();
-
-    const details = [...form.querySelectorAll('input')]
-      .filter((input) => input.value.trim())
-      .map((input) => `${input.labels[0].textContent}: ${input.value.trim()}`)
-      .join('\r\n');
-
-    const subject = encodeURIComponent('Website enquiry');
-    const body = encodeURIComponent(`Page: ${document.title}\r\n\r\n${details}`);
-    location.href = `${form.action}?subject=${subject}&body=${body}`;
-
-    form.querySelector('.form-message').textContent =
-      'Your email app should open now. Please press send there to finish. If nothing opens, call us on 0429 595 778.';
-  });
 });
 
 

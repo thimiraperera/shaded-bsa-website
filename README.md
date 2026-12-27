@@ -20,14 +20,42 @@ The icons need a small local web server, so do not open the files with a double 
 | --- | --- |
 | `index.html` | Home page |
 | `about/`, `contact/`, `roller-blinds/` ... | One folder for each page. The folder name is the page address |
-| `products/`, `checkout/` | Shop pages that come from the BlinQ iWidget |
+| `products/` | Shop page with the place for the BlinQ iWidget |
+| `checkout/` and the folders inside `products/` | Shop addresses that open the shop page for now |
 | `404.html` | Page not found |
 | `assets/css/global.css` | Fonts, colours, sizes, main tags and buttons |
 | `assets/css/layout.css` | Top bar, header, menu and footer |
 | `assets/css/blocks.css` | Reusable blocks |
-| `assets/js/main.js` | Menu, carousels, tabs, contact form and scroll effects |
-| `assets/js/analytics.js` | Google Analytics (works on the real domain only) |
+| `assets/js/main.js` | Menu, carousels, tabs and scroll effects |
 | `assets/images`, `assets/icons`, `assets/fonts` | Pictures (WebP), icons and the Poppins font |
+| `robots.txt`, `llms.txt`, the sitemaps | Files for search engines, same addresses as on the old website |
+| `.htaccess` | Settings for the web server: old addresses, https and caching |
+
+
+## Not connected yet
+
+These parts are design only. The HTML of each one has a note with the questions to ask the owner first.
+
+| Part | Where | What it does now |
+| --- | --- | --- |
+| Contact form | `contact/` and the 12 product pages | Checks the fields, but sends nothing |
+| Google reviews | Home, `about/` | Shows fixed copies |
+| Instagram photos | Home | Shows fixed copies |
+| BlinQ iWidget | `products/` | Shows a box. `checkout/` and the 17 addresses inside `products/` open this page |
+
+
+## Google and SEO
+
+Titles, descriptions and canonical links are the same as on the old website. The share tags and schema come from there too, with the new picture addresses.
+
+| What | Where |
+| --- | --- |
+| Google Analytics tag (`G-23FHGY6JV6`) | In the head of every page. Do not change it: Google Search Console may use it to check who owns the website |
+| Bing code (`msvalidate.01`) | In the head of every page |
+| Sitemaps | `sitemap_index.xml` leads to the two others |
+| Old page and picture addresses | `.htaccess` sends them to the new ones |
+
+The line above the Google tag switches it off on test copies, so only visits on shadedbsa.com.au are counted.
 
 
 ## Change colours, sizes and fonts
@@ -81,20 +109,23 @@ To make something rise into place while scrolling, add the class `reveal`.
 
 **New page.** Copy the folder of a similar page and rename it. Change the title, description, canonical link and social sharing tags at the top, then the schema at the bottom. Add the address to `page-sitemap.xml`.
 
-**New picture.** Save it as WebP with a short name of two or three words, such as `navy-honeycomb-blind.webp`. Set `width`, `height` and `alt` in the `img` tag.
-
-**BlinQ iWidget.** Replace the `iwidget-box` with the widget code on the `products/` pages and on `checkout/`.
-
-**Contact forms.** For now a form opens the visitor's email app with the details filled in. To send forms to a form service instead, change the `action` of each `contact-form` from the email address to the address of that service. The JavaScript then steps aside and the browser sends the form.
+**New picture.** Save it as WebP with a short name of two or three words, such as `navy-honeycomb-blind.webp`. Set `width`, `height` and `alt` in the `img` tag. Use a new name when you replace a picture, because browsers keep the old one for a year.
 
 
 ## Move to the real domain
 
-1. Upload everything in this folder to the main folder of the domain. All links are relative, so nothing needs to change.
-2. Set `404.html` as the "page not found" page on the server.
-3. Check that https://www.shadedbsa.com.au/sitemap_index.xml opens, then send it to Google Search Console and Bing Webmaster Tools.
+First:
 
-The page addresses are the same as on the old website. The canonical links, sitemaps and social sharing tags already use the real domain.
+1. Connect the contact form. Until then no enquiry reaches the business.
+2. Connect the BlinQ iWidget on `products/`, `checkout/` and the 17 addresses inside `products/`. Keep the title and description of each address and remove its `refresh` line. If these addresses keep opening the shop page, Google may drop them from its results.
+3. Save a full copy of the old website.
+
+Then:
+
+4. Replace the old website with everything in this folder, also the hidden file `.htaccess`. It works on Apache servers, like the one of the old website. On another kind of server, set up the same rules there.
+5. Check that old addresses still work, for example https://www.shadedbsa.com.au/guides/ should open How to Install.
+6. Send https://www.shadedbsa.com.au/sitemap_index.xml to Google Search Console and Bing Webmaster Tools again.
+7. Open Google Analytics and check that your own visit is counted.
 
 
 ## Credits

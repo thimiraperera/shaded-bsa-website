@@ -1,0 +1,137 @@
+# Settings for an Apache web server.
+# They keep the old addresses of the website working, which protects its place in Google.
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Leave the files of the security certificate alone
+  RewriteRule ^\.well-known/ - [L]
+
+  # One address for the website: https://www.shadedbsa.com.au
+  RewriteCond %{HTTP_HOST} ^shadedbsa\.com\.au$ [NC]
+  RewriteRule ^(.*)$ https://www.shadedbsa.com.au/$1 [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^www\.shadedbsa\.com\.au$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^(.*)$ https://www.shadedbsa.com.au/$1 [R=301,L]
+
+  # Page addresses end with the folder, not with index.html
+  RewriteCond %{THE_REQUEST} \s/+([^?\s]*/)?index\.(html|php)[?\s]
+  RewriteRule ^ /%1 [R=301,L]
+
+  # Folders without a page
+  RewriteRule ^assets(/[a-z]+)?/?$ - [R=404,L]
+
+  # Old page addresses
+  RewriteRule ^(home|author/[^/]+)/?$ / [R=301,L]
+  RewriteRule ^guides/?$ /how-to-install/ [R=301,L]
+  RewriteRule ^can-i-make-changes-to-my-order/?$ /faqs/ [R=301,L]
+  RewriteRule ^what-curtains-should-i-hang-in-the-study/?$ /what-curtains-study/ [R=301,L]
+  RewriteRule ^latest-trends-in-window-blinds-colours-and-fabrics-for-winter/?$ /window-blind-trends-winter/ [R=301,L]
+  RewriteRule ^are-timber-shutters-a-good-investment-for-your-home/?$ /timber-shutters-investment-home/ [R=301,L]
+  RewriteRule ^clever-storage-solutions-for-small-home-offices/?$ /clever-storage-solutions/ [R=301,L]
+  RewriteRule ^(wp-)?sitemap\.xml$ /sitemap_index.xml [R=301,L]
+
+  # Old picture addresses, in every size
+  RewriteRule ^wp-content/uploads/2024/01/blue-couch-living-room(-\d+x\d+)?\.jpg$ /assets/images/blue-lounge-curtains.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/01/grey-floral-blinds(-\d+x\d+)?\.jpg$ /assets/images/patterned-grey-blind.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/01/home-ergonomic-workstation(-\d+x\d+)?\.jpg$ /assets/images/home-office-desk.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/01/white-shutters-in-bedroom(-\d+x\d+)?\.jpg$ /assets/images/white-bedroom-shutters.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/03/bedroom(-\d+x\d+)?\.webp$ /assets/images/bright-modern-bedroom.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/03/slider-back(-\d+x\d+)?\.png$ /assets/images/blind-shadow-background.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/04/slide-roller-shades(-\d+x\d+)?\.jpg$ /assets/images/ocean-view-blinds.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/Child-Safe-Cord-Tensioner-300x300-1-150x150-1(-\d+x\d+)?\.png$ /assets/images/child-safe-tensioner.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/Extending-the-idle-end-300x300-1-150x150-1(-\d+x\d+)?\.png$ /assets/images/idle-end-pin.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/Install_Dual-Bracket-Face-Fit1(-\d+x\d+)?\.png$ /assets/images/dual-face-bracket.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/Install_Dual-Bracket-Recess-Fit1(-\d+x\d+)?\.png$ /assets/images/dual-recess-bracket.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/Install_Dual-Combination-Bracket1(-\d+x\d+)?\.png$ /assets/images/dual-combination-bracket.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/Install_Idle-End-Bracket1(-\d+x\d+)?\.png$ /assets/images/idle-end-bracket.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/Install_Single-Bracket-Face-Fit1(-\d+x\d+)?\.png$ /assets/images/single-face-bracket.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/Install_Single-Bracket-Recess-Fit1(-\d+x\d+)?\.png$ /assets/images/single-recess-bracket.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/Measure_Depth(-\d+x\d+)?\.png$ /assets/images/window-depth.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/Measure_Dual_Face1(-\d+x\d+)?\.png$ /assets/images/dual-face-fit.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/Measure_Dual_FaceRecess1(-\d+x\d+)?\.png$ /assets/images/dual-mixed-fit.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/Measure_Dual_Recess1(-\d+x\d+)?\.png$ /assets/images/dual-recess-fit.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/Measure_Face_Width(-\d+x\d+)?\.png$ /assets/images/face-fit-blind.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/Measure_Frameless_Drop1(-\d+x\d+)?\.png$ /assets/images/frameless-window-drop.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/Measure_Frameless_Width1(-\d+x\d+)?\.png$ /assets/images/frameless-window-width.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/Measure_RecessFit_Width-copy(-\d+x\d+)?\.png$ /assets/images/recess-window-drop.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/Measure_Recess_Width(-\d+x\d+)?\.png$ /assets/images/recess-window-width.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/back-roll-r-1(-\d+x\d+)?\.png$ /assets/images/back-roll-blind.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/blockout-rb-1(-\d+x\d+)?\.webp$ /assets/images/blockout-roller-blind.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/blockout-rb(-\d+x\d+)?\.jpg$ /assets/images/blockout-roller-blind.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/face-fit-r-1(-\d+x\d+)?\.png$ /assets/images/face-fit-blind.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/face-fit-r(-\d+x\d+)?\.png$ /assets/images/face-fit-blind.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/front-roll-r(-\d+x\d+)?\.png$ /assets/images/front-roll-blind.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/install_Control-Bracket1(-\d+x\d+)?\.png$ /assets/images/control-bracket.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/light-filter-rb-1(-\d+x\d+)?\.jpg$ /assets/images/light-filtering-blind.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/recess-fit-r-1(-\d+x\d+)?\.png$ /assets/images/recess-fit-blind.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/recess-fit-r(-\d+x\d+)?\.png$ /assets/images/recess-fit-blind.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/screen-rb-1(-\d+x\d+)?\.webp$ /assets/images/sunscreen-roller-blind.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/screen-sample1(-\d+x\d+)?\.webp$ /assets/images/fabric-samples.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/07/without-frame(-\d+x\d+)?\.jpg$ /assets/images/frameless-glass-windows.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/08/Motorization-e1743665700338(-\d+x\d+)?\.jpg$ /assets/images/blind-remote-control.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/08/Retractable-Roof-Systems(-\d+x\d+)?\.jpg$ /assets/images/pool-louvre-roof.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/08/aaaa(-\d+x\d+)?\.jpg$ /assets/images/blind-accessory-kit.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/08/aw(-\d+x\d+)?\.webp$ /assets/images/folding-arm-awning.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/08/blinds-accs(-\d+x\d+)?\.webp$ /assets/images/blind-chains-brackets.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/08/cf1(-\d+x\d+)?\.jpg$ /assets/images/patio-cafe-blind.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/08/cf2(-\d+x\d+)?\.webp$ /assets/images/veranda-cafe-blinds.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/08/hcb(-\d+x\d+)?\.jpg$ /assets/images/navy-honeycomb-blind.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/08/honeycombs-1(-\d+x\d+)?\.jpg$ /assets/images/bathroom-honeycomb-blinds.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/08/rb1f(-\d+x\d+)?\.jpg$ /assets/images/patterned-roman-blind.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/08/rb22(-\d+x\d+)?\.jpg$ /assets/images/linen-roman-blinds.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2024/08/san_francisco_tier_on_tier_snow_white(-\d+x\d+)?\.webp$ /assets/images/living-room-shutters.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2025/01/pvc(-\d+x\d+)?\.webp$ /assets/images/pvc-plantation-shutters.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2025/03/Blockout-Curtains(-\d+x\d+)?\.jpg$ /assets/images/blockout-curtains.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2025/03/sheer-curtain(-\d+x\d+)?\.jpg$ /assets/images/grey-sheer-curtains.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2025/04/25mm-Anthracite-Lifestyle(-\d+x\d+)?\.jpg$ /assets/images/aluminium-venetian-blinds.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2025/04/order-1(-\d+x\d+)?\.png$ /assets/images/delivery-van.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2025/04/order(-\d+x\d+)?\.png$ /assets/images/online-order.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2025/04/veenetian(-\d+x\d+)?\.jpg$ /assets/images/grey-venetian-blind.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2025/11/curtain(-\d+x\d+)?\.webp$ /assets/images/s-fold-curtains.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2025/11/sheer(-\d+x\d+)?\.webp$ /assets/images/sheer-curtains.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2026/06/featured-img(-\d+x\d+)?\.webp$ /assets/images/shaded-share-image.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2026/12/awning-rooftop-terrace(-\d+x\d+)?\.webp$ /assets/images/rooftop-terrace-awning.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2026/12/motorised-roller-blinds-smart-home(-\d+x\d+)?\.webp$ /assets/images/smart-home-blinds.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2026/12/plantation-shutters-cafe-style(-\d+x\d+)?\.webp$ /assets/images/cafe-style-shutters.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2026/12/retractable-roof-system-balcony(-\d+x\d+)?\.webp$ /assets/images/balcony-louvre-roof.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2026/12/shaded-logo(-\d+x\d+)?\.webp$ /assets/images/shaded-logo.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2026/12/site-icon(-\d+x\d+)?\.png$ /assets/icons/site-icon-512.png [R=301,L]
+  RewriteRule ^wp-content/uploads/2026/12/ziptrak-style-balcony-blinds(-\d+x\d+)?\.webp$ /assets/images/ziptrak-balcony-blinds.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2026/12/ziptrak-style-clear-pvc-patio(-\d+x\d+)?\.webp$ /assets/images/ziptrak-patio-blinds.webp [R=301,L]
+  RewriteRule ^wp-content/uploads/2026/12/ziptrak-style-mesh-alfresco(-\d+x\d+)?\.webp$ /assets/images/ziptrak-alfresco-blinds.webp [R=301,L]
+</IfModule>
+
+# File types
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType application/manifest+json .webmanifest
+  AddCharset utf-8 .html .css .js .xml .txt .webmanifest
+</IfModule>
+
+# Send text files compressed
+<IfModule mod_deflate.c>
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml
+    AddOutputFilterByType DEFLATE text/javascript application/javascript application/manifest+json image/svg+xml
+  </IfModule>
+</IfModule>
+
+# How long browsers keep a file. Give a changed picture a new name, so visitors see it at once.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType text/javascript "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType image/svg+xml "access plus 1 week"
+  ExpiresByType image/png "access plus 1 week"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
